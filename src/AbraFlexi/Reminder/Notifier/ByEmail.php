@@ -63,11 +63,12 @@ class ByEmail extends Sand implements \AbraFlexi\Reminder\notifier
             $result = $this->send();
 
             if ($result) {
-                $reminder->customer->getAdresar()->setData([
-                    'id' => $reminder->customer->getAdresar()->getRecordIdent(),
+                $adresar = $reminder->customer->getAdresar();
+                // Send only id and label so no other column is touched
+                $labelUpdated = $adresar->sync([
+                    'id' => $adresar->getRecordIdent(),
                     'stitky' => 'UPOMINKA'.$score,
-                ], true);
-                $labelUpdated = $reminder->customer->getAdresar()->sync();
+                ]);
 
                 if ($labelUpdated) {
                     $message = sprintf(_('Set Label %s '), 'UPOMINKA'.$score);

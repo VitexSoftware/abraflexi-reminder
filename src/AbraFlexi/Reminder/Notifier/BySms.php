@@ -77,8 +77,11 @@ class BySms extends Sand
                     $result = $smsEngine->result;
 
                     if (($score > 0) && ($score < 4) && $result) {
-                        $this->setData(['id' => $reminder->customer->getAdresar()->getRecordIdent(), 'stitky' => 'UPOMINKA'.$score], true);
-                        $reminder->addStatusMessage(sprintf(_('Set Label %s '), 'UPOMINKA'.$score), $reminder->customer->getAdresar()->sync() ? 'success' : 'error');
+                        // Send ONLY id and label. Calling sync() without data would PUT the whole
+                        // record (reloaded after a previous sync), which makes AbraFlexi turn empty
+                        // columns like splatDny / limitPoSplatDny into 0.
+                        $adresar = $reminder->customer->getAdresar();
+                        $reminder->addStatusMessage(sprintf(_('Set Label %s '), 'UPOMINKA'.$score), $adresar->sync(['id' => $adresar->getRecordIdent(), 'stitky' => 'UPOMINKA'.$score]) ? 'success' : 'error');
                     }
                 }
             } else {
