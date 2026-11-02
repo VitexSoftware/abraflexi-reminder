@@ -303,6 +303,22 @@
       },
       "severity": "success",
       "retry": false
+    },
+    "1": {
+      "description": {
+        "en": "Finished with warnings (or the result report could not be saved)",
+        "cs": "Dokončeno s varováním (nebo se nepodařilo uložit report)"
+      },
+      "severity": "warning",
+      "retry": false
+    },
+    "2": {
+      "description": {
+        "en": "Finished with errors - some reminders were not delivered (e.g. client without email or phone)",
+        "cs": "Dokončeno s chybami - některé upomínky nebyly doručeny (např. klient bez e-mailu nebo telefonu)"
+      },
+      "severity": "warning",
+      "retry": false
     }
   },
   "artifacts": [
