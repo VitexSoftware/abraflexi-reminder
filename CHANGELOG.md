@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - Production build failed on trixie/noble: `debian/Jenkinsfile.release` now uses the node-local build template from BuildImages (no `chown` on the root_squash NFS workspace, no shared `..` between parallel branches)
+- DEV build failed with `not a git repository`: `debian/Jenkinsfile` now uses the same node-local build template (no stash/unstash into the shared NFS workspace) and installs all built packages in the Test stage
 - Installed `/usr/lib/abraflexi-reminder/composer.json` was empty because `debian/rules` stamped the version from the removed `debian/conf/composer.json`; it now uses the upstream `composer.json`
 
 ## [1.7.12] - 2026-10-22
