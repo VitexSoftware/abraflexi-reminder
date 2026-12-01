@@ -5,6 +5,12 @@ All notable changes to AbraFlexi Reminder will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- Production build failed on trixie/noble: `debian/Jenkinsfile.release` now uses the node-local build template from BuildImages (no `chown` on the root_squash NFS workspace, no shared `..` between parallel branches)
+- Installed `/usr/lib/abraflexi-reminder/composer.json` was empty because `debian/rules` stamped the version from the removed `debian/conf/composer.json`; it now uses the upstream `composer.json`
+
 ## [1.7.12] - 2026-10-22
 
 ### Fixed
