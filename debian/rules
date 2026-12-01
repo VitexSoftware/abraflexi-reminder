@@ -21,7 +21,7 @@ override_dh_install:
 	sed -i "s|'library'|'$(PKG_TYPE)'|g" debian/abraflexi-reminder/usr/share/php/abraflexi-reminder/autoload.php
 	sed -i "2a defined('APP_VERSION') || define('APP_VERSION', '$(PKG_VERSION)');" \
 	    debian/abraflexi-reminder/usr/share/php/abraflexi-reminder/autoload.php
-	jq '.version = "$(PKG_VERSION)"' debian/conf/composer.json | sponge debian/abraflexi-reminder/usr/lib/abraflexi-reminder/composer.json
+	jq '.version = "$(PKG_VERSION)"' composer.json | sponge debian/abraflexi-reminder/usr/lib/abraflexi-reminder/composer.json
 	sed -i -e 's|../i18n|/usr/share/locale|g'                                                  debian/abraflexi-reminder/usr/share/abraflexi-reminder/*.php
 	sed -i -e 's|../vendor/autoload.php|/usr/share/php/abraflexi-reminder/autoload.php|g'      debian/abraflexi-reminder/usr/share/abraflexi-reminder/*.php
 	sed -i -e 's|\./AbraFlexi/Reminder/Notifier|/usr/lib/abraflexi-reminder/Reminder/Notifier|g' debian/abraflexi-reminder/usr/share/abraflexi-reminder/*.php
